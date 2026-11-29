@@ -193,13 +193,13 @@ button:disabled{
   0%,100%{opacity:1;}
   50%{opacity:.35;}
 }
-
 .container{
   width:100%;
-  max-width:620px;
-  margin:auto;
-  padding:16px 16px 110px;
+  max-width:1500px;
+  margin:0 auto;
+  padding:28px 32px 50px;
 }
+
 
 .dashboard-title{
   display:flex;
@@ -841,168 +841,215 @@ button:disabled{
 .no-select{
   user-select:none;
 }
-/* =====================================
-   TEZ KARGO — PREMIUM DESKTOP
+/* =========================================
+   TEZ KARGO — PREMIUM DESKTOP V2
    WHITE / BLACK / RED
-   ===================================== */
+========================================= */
 
-:root {
-  --tez-red: #ed171f;
-  --tez-red-dark: #c90012;
-  --tez-black: #111318;
-  --tez-white: #ffffff;
-  --tez-bg: #f5f5f7;
-  --tez-border: #e7e7eb;
+:root{
+  --tez-red:#ed171f;
+  --tez-red-dark:#c90012;
+  --tez-black:#111318;
+  --tez-white:#ffffff;
+  --tez-bg:#f5f5f7;
+  --tez-border:#e7e7eb;
 }
 
-/* Негизги түстөр */
-body {
-  background: var(--tez-bg);
-  color: var(--tez-black);
+body{
+  background:var(--tez-bg);
+  color:var(--tez-black);
 }
 
-/* Компьютер версиясы */
-@media (min-width: 1000px) {
+/* LAPTOP / DESKTOP */
 
-  /* Жогорку Header */
-  .header {
-    margin-left: 250px;
-    padding: 20px 35px;
-    border-radius: 0 0 0 22px;
-    background: linear-gradient(
-      120deg,
-      #111318,
-      #252830
-    );
+@media(min-width:1000px){
+
+  .header{
+    margin-left:250px;
+    padding:24px 40px;
+    border-radius:0 0 0 22px;
+    background:linear-gradient(120deg,#111318,#252830);
   }
 
-  /* Сол жактагы меню */
-  .bottom-nav {
-    display: flex !important;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 9px;
-
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-
-    width: 250px;
-    height: 100vh;
-    max-width: none;
-
-    padding: 25px 14px;
-    border-radius: 0;
-    transform: none;
-
-    background: #ffffff;
-    border-right: 1px solid var(--tez-border);
-    box-shadow: 3px 0 18px rgba(0,0,0,.05);
-    overflow-y: auto;
-    z-index: 1000;
+  .container{
+    width:auto;
+    max-width:none;
+    margin-left:250px;
+    margin-right:0;
+    padding:30px 40px 60px;
   }
 
-  /* Меню баскычтары */
-  .bottom-btn {
-    flex: 0 0 auto;
-    width: 100%;
-    min-height: 48px;
+  .bottom-nav{
+    display:flex !important;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:9px;
 
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
 
-    padding: 11px 14px;
-    border-radius: 12px;
+    width:250px;
+    height:100vh;
+    max-width:none;
 
-    color: #343434;
-    background: transparent;
-    font-size: 13px;
-    text-align: left;
+    padding:25px 14px;
+    border-radius:0;
+    transform:none;
+
+    background:#fff;
+    border-right:1px solid var(--tez-border);
+    box-shadow:3px 0 18px rgba(0,0,0,.05);
+    overflow-y:auto;
+    z-index:1000;
   }
 
-  .bottom-btn span {
-    display: inline-block;
-    margin: 0;
-    font-size: 19px;
+  .bottom-btn{
+    flex:0 0 auto;
+    width:100%;
+    min-height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:12px;
+    padding:11px 14px;
+    border-radius:12px;
+    color:#343434;
+    background:transparent;
+    font-size:13px;
+    text-align:left;
   }
 
-  .bottom-btn:hover {
-    background: #fff0f0;
-    color: var(--tez-red);
+  .bottom-btn span{
+    display:inline-block;
+    margin:0;
+    font-size:19px;
   }
 
-  .bottom-btn.active {
-    background: var(--tez-red);
-    color: #ffffff;
-    box-shadow: 0 5px 14px rgba(237,23,31,.20);
+  .bottom-btn:hover{
+    background:#fff0f0;
+    color:var(--tez-red);
   }
 
-  /* Негизги контент */
-  .container {
-    width: auto;
-    max-width: none;
-    margin-left: 250px;
-    margin-right: 0;
-    padding: 28px 32px 45px;
+  .bottom-btn.active{
+    background:var(--tez-red);
+    color:white;
+    box-shadow:0 5px 14px rgba(237,23,31,.20);
   }
 
-  /* Көрсөткүчтөр */
-  .stats-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+  .stats-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
   }
 
-  .stat-card {
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 5px 18px rgba(0,0,0,.045);
+  .stat-card{
+    padding:23px;
+    border-radius:18px;
+    box-shadow:0 5px 18px rgba(0,0,0,.045);
   }
 
-  .stat-value {
-    font-size: 27px;
+  .stat-label{
+    font-size:14px;
   }
 
-  /* Карточкалар */
-  .card {
-    padding: 23px;
-    border-radius: 20px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.045);
+  .stat-value{
+    font-size:29px;
   }
 
-  .feature-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
+  .card{
+    padding:25px;
+    margin-bottom:20px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.045);
   }
 
-  .feature-card {
-    border-radius: 17px;
-    transition: .2s;
+  .card-title{
+    font-size:21px;
   }
 
-  .feature-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 9px 22px rgba(0,0,0,.08);
+  .card-subtitle{
+    font-size:13px;
   }
 
-  .dashboard-title h2 {
-    font-size: 23px;
+  .dashboard-title h2{
+    font-size:25px;
+  }
+
+  .nav-scroll{
+    flex-wrap:wrap;
+    gap:12px;
+    overflow:visible;
+    margin-bottom:20px;
+  }
+
+  .nav-btn{
+    padding:14px 22px;
+    font-size:14px;
+  }
+
+  .search-input{
+    min-height:55px;
+    font-size:16px;
+  }
+
+  .btn{
+    min-height:55px;
+    font-size:15px;
+  }
+
+  .feature-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+  }
+
+  .feature-card{
+    padding:22px;
+    min-height:145px;
+    border-radius:17px;
+    transition:.2s;
+  }
+
+  .feature-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 9px 22px rgba(0,0,0,.08);
+  }
+
+  .feature-title{
+    font-size:16px;
+  }
+
+  .feature-text{
+    font-size:13px;
+  }
+
+  .parcel{
+    padding:20px;
+  }
+
+  .track{
+    font-size:18px;
+  }
+
+  .btn-red{
+    background:linear-gradient(135deg,#ed171f,#c90012);
+  }
+
+  .search-input:focus{
+    border-color:var(--tez-red);
+    box-shadow:0 0 0 4px rgba(237,23,31,.08);
   }
 }
 
-/* Кызыл негизги баскычтар */
-.btn-red {
-  background: linear-gradient(135deg, #ed171f, #c90012);
-}
+@media(min-width:1500px){
 
-/* Акцент */
-.search-input:focus {
-  border-color: var(--tez-red);
-  box-shadow: 0 0 0 4px rgba(237,23,31,.08);
-}
+  .container{
+    padding-left:55px;
+    padding-right:55px;
+  }
+
+}      
 </style>
 
 </head>
