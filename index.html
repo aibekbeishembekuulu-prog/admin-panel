@@ -1490,7 +1490,33 @@ body{
 <section
   class="section"
   id="statisticsSection">
+<!-- 📦 MONTHLY ARRIVED KG -->
 
+<div class="card">
+
+  <h2>📦 Айлык келген жүк статистикасы</h2>
+
+  <div style="margin-bottom:15px;">
+
+    <label>Жылды тандоо:</label>
+
+    <select
+      id="monthlyArrivalYear"
+      onchange="loadMonthlyArrivals(this.value, 0)"
+      style="width:100%;padding:12px;border-radius:10px;"
+    >
+      <option value="2026">2026</option>
+      <option value="2025">2025</option>
+      <option value="2024">2024</option>
+    </select>
+
+  </div>
+
+  <div id="monthlyArrivalSummary">
+    📊 Айлык маалымат жүктөлө элек
+  </div>
+
+</div>
 
   <div class="card">
 
@@ -3053,10 +3079,18 @@ function showSection(name){
 
  /* Statistics ачылганда growth жаңыртуу */
 
-  if(name === "statistics"){
-    loadDashboardData();
-  }
+ if(name === "statistics"){
 
+  loadDashboardData();
+
+  const year =
+    document.getElementById(
+      "monthlyArrivalYear"
+    ).value;
+
+  loadMonthlyArrivals(year, 0);
+
+}
 /* Clients ачылганда кардарларды жүктөө */
 
   if(name === "clients"){
@@ -3262,6 +3296,53 @@ console.log("CLIENTS COUNT:", (data.clients || []).length);
   });
 
 }
+/************************************************
+📦 MONTHLY ARRIVED KG
+************************************************/
+
+function loadMonthlyArrivals(year, month){
+
+  let url =
+    API_URL +
+    "?action=monthly_arrivals" +
+    "&year=" + year;
+
+  if(month){
+    url += "&month=" + month;
+  }
+
+  fetch(url)
+
+  .then(function(response){
+    return response.json();
+  })
+
+  .then(function(data){
+
+    if(data.status !== "ok"){
+      throw new Error(
+        data.message || "Monthly arrivals API error"
+      );
+    }
+
+    console.log(
+      "MONTHLY ARRIVALS:",
+      data
+    );
+
+  })
+
+  .catch(function(error){
+
+    console.error(
+      "MONTHLY ARRIVALS ERROR:",
+      error
+    );
+
+  });
+
+}
+      
 function previewMailing() {
 
   const pin = document.getElementById("mailingPin").value.trim();
