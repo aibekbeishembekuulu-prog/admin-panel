@@ -3296,39 +3296,124 @@ console.log("CLIENTS COUNT:", (data.clients || []).length);
   });
 
 }
-/************************************************
-📦 MONTHLY ARRIVED KG
+ /************************************************
+📦 MONTHLY ARRIVED KG — DISPLAY
 ************************************************/
 
 function loadMonthlyArrivals(year, month){
 
+  const container =
+    document.getElementById(
+      "monthlyArrivalSummary"
+    );
+
+  if(!container) return;
+
+  container.innerHTML =
+    "📊 Маалымат жүктөлүүдө...";
+
   let url =
     API_URL +
     "?action=monthly_arrivals" +
-    "&year=" + year;
+    "&year=" + encodeURIComponent(year);
 
   if(month){
-    url += "&month=" + month;
+    url += "&month=" + encodeURIComponent(month);
   }
 
   fetch(url)
 
   .then(function(response){
+
+    if(!response.ok){
+      throw new Error("HTTP " + response.status);
+    }
+
     return response.json();
+
   })
 
   .then(function(data){
 
     if(data.status !== "ok"){
       throw new Error(
-        data.message || "Monthly arrivals API error"
+        data.message || "API error"
       );
     }
 
-    console.log(
-      "MONTHLY ARRIVALS:",
-      data
-    );
+    if(month){
+
+      container.innerHTML = `
+        <h3>${month}-ай — ${year}</h3>
+        <h2>⚖️ ${data.total_kg} KG</h2>
+        <p>📦 Посылка: ${data.total_parcels}</p>
+      `;
+
+      return;
+    }
+
+    const monthNames = [
+      "Январь","Февраль","Март",
+      "Апрель","Май","Июнь",
+      "Июль","Август","Сентябрь",
+      "Октябрь","Ноябрь","Декабрь"
+    ];
+
+    let html = `
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+      ">
+    `;
+
+    (data.monthly || []).forEach(function(item){
+
+      html += `
+        <div
+          onclick="loadMonthlyArrivals(${year},${item.month})"
+          style="
+            padding:15px;
+            border:1px solid #ddd;
+            border-radius:12px;
+            cursor:pointer;
+            background:#fff;
+          "
+        >
+          <b>${monthNames[item.month - 1]}</b>
+
+          <div style="
+            font-size:20px;
+            font-weight:bold;
+            margin-top:8px;
+          ">
+            ${item.total_kg} KG
+          </div>
+
+          <div style="margin-top:5px;color:#666;">
+            📦 ${item.total_parcels} посылка
+          </div>
+        </div>
+      `;
+
+    });
+
+    html += `</div>`;
+
+    html += `
+      <div style="
+        margin-top:15px;
+        padding:15px;
+        background:#f5f5f5;
+        border-radius:12px;
+      ">
+        <b>Жалпы ${year}-жыл</b>
+        <h2>⚖️ ${data.total_kg} KG</h2>
+        📦 ${data.total_parcels} посылка
+      </div>
+    `;
+
+    container.innerHTML = html;
 
   })
 
@@ -3339,10 +3424,16 @@ function loadMonthlyArrivals(year, month){
       error
     );
 
+    container.innerHTML = `
+      <div style="color:red;">
+        ❌ Маалымат жүктөлгөн жок:
+        ${escapeHtml(error.message)}
+      </div>
+    `;
+
   });
 
-}
-      
+}     
 function previewMailing() {
 
   const pin = document.getElementById("mailingPin").value.trim();
