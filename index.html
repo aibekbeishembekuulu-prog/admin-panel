@@ -5996,60 +5996,48 @@ function issueFromSearch(clientCode){
 
 
 /************************************************
-🟢 ISSUE CLIENT
+🟢 ISSUE CLIENT — FAST VERSION
 ************************************************/
 
 function issueClient(){
 
   const clientCode =
-    document
-      .getElementById("clientCode")
-      .textContent
-      .trim();
+    document.getElementById("clientCode")
+      .textContent.trim();
 
   if(!clientCode){
-
-    alert(
-      "❌ Клиент тандалган жок."
-    );
-
+    alert("❌ Клиент тандалган жок.");
     return;
   }
 
   if(!confirm(
-    "📦 " +
-    clientCode +
+    "📦 " + clientCode +
     " кардардын офистеги бардык посылкаларын беребизби?"
   )){
-
     return;
   }
 
   const button =
-    document.getElementById(
-      "issueButton"
-    );
+    document.getElementById("issueButton");
+
+  const list =
+    document.getElementById("parcelList");
 
   button.disabled = true;
+  button.textContent = "⏳ БЕРИЛҮҮДӨ...";
 
-  button.textContent =
-    "⏳ ПОСЫЛКАЛАР БЕРИЛҮҮДӨ...";
+  const startTime = Date.now();
 
   fetch(
     API_URL +
-    "?action=issue_client" +
-    "&client_code=" +
+    "?action=issue_client&client_code=" +
     encodeURIComponent(clientCode)
   )
 
   .then(function(response){
 
     if(!response.ok){
-
-      throw new Error(
-        "HTTP " + response.status
-      );
-
+      throw new Error("HTTP " + response.status);
     }
 
     return response.json();
@@ -6058,70 +6046,74 @@ function issueClient(){
 
   .then(function(data){
 
-    if(data.status === "ok"){
-
-      const count =
-        Number(
-          data.issued_count || 0
-        );
-
-      button.textContent =
-        "✅ БЕРИЛДИ";
-
-      alert(
-        "✅ ДАЯР!\n\n" +
-        "👤 Кардар: " +
-        clientCode +
-        "\n📦 Берилген посылка: " +
-        count
+    if(data.status !== "ok"){
+      throw new Error(
+        data.message || "Берүүдө ката кетти"
       );
-
-      loadClient(clientCode);
-
-      loadDashboardData();
-
     }
 
-    else{
+    const count =
+      Number(data.issued_count || 0);
 
-      alert(
-        "❌ " +
-        (
-          data.message ||
-          "Посылканы берүүдө ката кетти"
-        )
-      );
+    const already =
+      data.already_issued || [];
 
-      button.disabled = false;
+    // Экрандагы посылкаларды дароо жаңыртуу
+    renderIssued(
+      data.issued_parcels || [],
+      already
+    );
 
-      button.textContent =
-        "🟢 БАРДЫК ПОСЫЛКАНЫ БЕРҮҮ";
+    const status =
+      document.getElementById("parcelStatus");
 
+    if(status){
+      status.innerHTML = `
+        <div class="status success">
+          ✅ Посылкалар ийгиликтүү берилди!
+          <br><br>
+          👤 Кардар: <b>${escapeHtml(clientCode)}</b>
+          <br>
+          📦 Жаңы берилди: <b>${count}</b>
+          <br>
+          💰 Сумма: <b>${Number(data.total_issued_amount || 0).toLocaleString("ru-RU")} сом</b>
+        </div>
+      `;
     }
+
+    button.textContent = "✅ БЕРИЛДИ";
+    button.disabled = true;
+
+    console.log(
+      "ISSUE TIME:",
+      Date.now() - startTime,
+      "ms"
+    );
+
+    alert(
+      "✅ ДАЯР!\n\n" +
+      "Кардар: " + clientCode +
+      "\nБерилген посылка: " + count
+    );
+
+    // Dashboard өзүнчө жаңыланат
+    loadDashboardData();
 
   })
 
   .catch(function(error){
 
-    console.error(
-      "❌ ISSUE CLIENT ERROR:",
-      error
-    );
+    console.error("ISSUE ERROR:", error);
 
-    alert(
-      "❌ Сервер менен байланыш жок."
-    );
+    alert("❌ " + error.message);
 
     button.disabled = false;
-
     button.textContent =
       "🟢 БАРДЫК ПОСЫЛКАНЫ БЕРҮҮ";
 
   });
 
 }
-
-
 /************************************************
 🔄 RESET CLIENT
 ************************************************/
@@ -8082,7 +8074,7 @@ function renderBatchHistory(
     html;
 
 }
-
+s
 
 /************************************************
 💰 FINANCE HISTORY
